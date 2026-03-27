@@ -1,0 +1,30 @@
+{
+  "name": "rspack-subpath-imports-bug",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#/*": [
+      "./src/*",
+      "./src/*.ts",
+      "./src/*.tsx"
+    ],
+    "#test/*": [
+      "./src/*",
+      "./src/*.ts",
+      "./src/*.tsx"
+    ]
+  },
+  "exports": {
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "rspack build",
+    "build:no-exports": "CASE=no-exports rspack build",
+    "build:named-alias": "CASE=named-alias rspack build"
+  },
+  "devDependencies": {
+    "@rspack/cli": "^1.7.10",
+    "@rspack/core": "^1.7.10"
+  }
+}
